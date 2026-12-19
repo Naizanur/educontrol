@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduControl — Тесты по информатике</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" data-i18n="logo">EduControl</a>
+      <nav class="nav">
+        <a href="#home" class="nav-link active" data-i18n="nav_home">Главная</a>
+        <a href="#tests" class="nav-link" data-i18n="nav_tests">Тесты</a>
+        <a href="#plans" class="nav-link" data-i18n="nav_plans">Планы уроков</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">О проекте</a>
+      </nav>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="kk">KK</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" class="nav-link" data-i18n="nav_home">Главная</a>
+    <a href="#tests" class="nav-link" data-i18n="nav_tests">Тесты</a>
+    <a href="#plans" class="nav-link" data-i18n="nav_plans">Планы уроков</a>
+    <a href="#about" class="nav-link" data-i18n="nav_about">О проекте</a>
+  </div>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1 data-i18n="hero_title">Тесты по информатике для школьников</h1>
+      <p data-i18n="hero_subtitle">10 тестов по разным темам: устройство компьютера, Python, Scratch, HTML, CSS и другие. Также готовые планы уроков (ҚМЖ). На русском и казахском языках.</p>
+      <div class="hero-buttons">
+        <a href="#tests" class="btn btn-primary" data-i18n="btn_tests">Пройти тест</a>
+        <a href="#plans" class="btn btn-outline" data-i18n="btn_plans">Планы уроков</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">💻</div>
+          <h3 data-i18n="feat1_title">Тесты по информатике</h3>
+          <p data-i18n="feat1_desc">10 тестов на разные темы: компьютер, Python, Scratch, HTML, CSS и другое.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3 data-i18n="feat2_title">ҚМЖ / Планы</h3>
+          <p data-i18n="feat2_desc">Готовые краткосрочные планы уроков. Скачивайте и загружайте свои.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3 data-i18n="feat3_title">Два языка</h3>
+          <p data-i18n="feat3_desc">Полная поддержка русского и казахского языков. Переключайте в один клик.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tests Section -->
+  <section id="tests" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="tests_title">Тесты по информатике</h2>
+      <p class="section-desc" data-i18n="tests_desc">Выберите тему и пройдите тест. После ответа вы сразу увидите результат и правильные ответы.</p>
+
+      <div class="test-filters">
+        <button class="filter-btn active" data-topic="all" data-i18n="filter_all">Все</button>
+        <button class="filter-btn" data-topic="hardware" data-i18n="filter_hardware">Устройства ПК</button>
+        <button class="filter-btn" data-topic="python" data-i18n="filter_python">Python</button>
+        <button class="filter-btn" data-topic="scratch" data-i18n="filter_scratch">Scratch</button>
+        <button class="filter-btn" data-topic="html" data-i18n="filter_html">HTML</button>
+        <button class="filter-btn" data-topic="css" data-i18n="filter_css">CSS</button>
+        <button class="filter-btn" data-topic="algo" data-i18n="filter_algo">Алгоритмы</button>
+        <button class="filter-btn" data-topic="internet" data-i18n="filter_internet">Интернет</button>
+        <button class="filter-btn" data-topic="os" data-i18n="filter_os">ОС и файлы</button>
+      </div>
+
+      <div class="tests-grid" id="testsGrid">
+        <!-- Tests will be rendered by JS -->
+      </div>
+
+      <!-- Active Test Modal -->
+      <div class="modal" id="testModal">
+        <div class="modal-content">
+          <button class="modal-close" id="closeTest">&times;</button>
+          <h3 id="testTitle"></h3>
+          <div id="testBody"></div>
+          <div class="test-actions">
+            <button class="btn btn-primary" id="submitTest" data-i18n="btn_check">Проверить</button>
+            <button class="btn btn-outline" id="restartTest" style="display:none;" data-i18n="btn_restart">Заново</button>
+          </div>
+          <div id="testResult" class="test-result" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans Section -->
+  <section id="plans" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title" data-i18n="plans_title">Планы уроков (ҚМЖ)</h2>
+      <p class="section-desc" data-i18n="plans_desc">Готовые краткосрочные планы уроков. Скачивайте примеры или загружайте свои файлы.</p>
+
+      <div class="plans-toolbar">
+        <div class="plans-filters">
+          <select id="classFilter">
+            <option value="all" data-i18n="class_all">Все классы</option>
+            <option value="5">5 сынып / 5 класс</option>
+            <option value="6">6 сынып / 6 класс</option>
+            <option value="7">7 сынып / 7 класс</option>
+            <option value="8">8 сынып / 8 класс</option>
+            <option value="9">9 сынып / 9 класс</option>
+          </select>
+          <select id="subjectFilter">
+            <option value="all" data-i18n="subj_all">Все предметы</option>
+            <option value="informatics" data-i18n="filter_inf">Информатика</option>
+            <option value="math" data-i18n="filter_math">Математика</option>
+            <option value="kazakh" data-i18n="filter_kazakh">Қазақ тілі</option>
+            <option value="history" data-i18n="filter_history">История</option>
+            <option value="physics" data-i18n="filter_physics">Физика</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="openUpload" data-i18n="btn_upload">Загрузить план</button>
+      </div>
+
+      <div class="plans-grid" id="plansGrid">
+        <!-- Plans rendered by JS -->
+      </div>
+
+      <!-- Upload Modal -->
+      <div class="modal" id="uploadModal">
+        <div class="modal-content">
+          <button class="modal-close" id="closeUpload">&times;</button>
+          <h3 data-i18n="upload_title">Загрузить план урока</h3>
+          <form id="uploadForm">
+            <div class="form-group">
+              <label data-i18n="label_title">Название</label>
+              <input type="text" id="planTitle" required placeholder="Например: ҚМЖ Информатика 7 класс">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="label_class">Класс</label>
+                <select id="planClass" required>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="label_subject">Предмет</label>
+                <select id="planSubject" required>
+                  <option value="informatics" data-i18n="filter_inf">Информатика</option>
+                  <option value="math" data-i18n="filter_math">Математика</option>
+                  <option value="kazakh" data-i18n="filter_kazakh">Қазақ тілі</option>
+                  <option value="history" data-i18n="filter_history">История</option>
+                  <option value="physics" data-i18n="filter_physics">Физика</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="label_file">Файл (PDF, DOC, DOCX)</label>
+              <input type="file" id="planFile" accept=".pdf,.doc,.docx" required>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="btn_save">Сохранить</button>
+          </form>
+          <p class="upload-note" data-i18n="upload_note">Файлы сохраняются только в вашем браузере (localStorage). Это демонстрация без сервера.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container about-content">
+      <h2 class="section-title" data-i18n="about_title">О проекте</h2>
+      <p data-i18n="about_text">EduControl — простой инструмент для учителей и учеников Казахстана. Здесь можно проходить тесты по информатике (устройство компьютера, Python, Scratch, HTML, CSS и др.) и работать с готовыми краткосрочными планами уроков (ҚМЖ). Сайт полностью на двух языках и работает без регистрации.</p>
+      <p data-i18n="about_text2">Это учебный проект на HTML, CSS и JavaScript. Все данные тестов и загруженные планы хранятся локально в браузере.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">EduControl</div>
+      <p data-i18n="footer_text">© 2026 EduControl. Образовательная платформа для Казахстана.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
